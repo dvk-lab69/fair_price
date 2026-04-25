@@ -95,9 +95,9 @@ class TelegramAlertBot:
             self.subscribers.add(chat_id)
             self._save_subscribers()
             logger.info("New subscriber: %s", chat_id)
-            await update.message.reply_text("✅ Вы успешно подписаны на алерты MEXC Screener.")
+            await update.message.reply_text("✅ You have successfully subscribed to MEXC Screener alerts.")
         else:
-            await update.message.reply_text("ℹ️ Вы уже подписаны на алерты.")
+            await update.message.reply_text("ℹ️ You are already subscribed to alerts.")
 
     async def _stop_cmd(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Handle /stop command — unsubscribe from alerts."""
@@ -106,9 +106,9 @@ class TelegramAlertBot:
             self.subscribers.remove(chat_id)
             self._save_subscribers()
             logger.info("Unsubscribed: %s", chat_id)
-            await update.message.reply_text("❌ Вы отписаны от алертов MEXC Screener.")
+            await update.message.reply_text("❌ You have unsubscribed from MEXC Screener alerts.")
         else:
-            await update.message.reply_text("ℹ️ Вы не были подписаны.")
+            await update.message.reply_text("ℹ️ You were not subscribed.")
 
     # ── Application Lifecycle ────────────────────────────────────────────
 
@@ -147,7 +147,7 @@ class TelegramAlertBot:
     ) -> None:
         """Format and send an alert message to all subscribers concurrently."""
 
-        dir_label = "премиум ↑" if direction == "premium" else "дискаунт ↓"
+        dir_label = "premium ↑" if direction == "premium" else "discount ↓"
         dir_emoji = "🔴" if direction == "premium" else "🟢"
         link = MEXC_FUTURES_LINK.format(symbol=symbol)
         now = datetime.now(TZ).strftime("%H:%M:%S")
@@ -155,7 +155,7 @@ class TelegramAlertBot:
         text = (
             f'🚨 <a href="{link}"><b>{symbol}</b></a>\n'
             f"\n"
-            f"{dir_emoji} Разрыв: <b>{gap_pct:+.2f}%</b> ({dir_label})\n"
+            f"{dir_emoji} Gap: <b>{gap_pct:+.2f}%</b> ({dir_label})\n"
             f"💰 Last:  <code>{_format_price(last_price)}</code>\n"
             f"🎯 Fair:  <code>{_format_price(fair_price)}</code>\n"
             f"📈 Index: <code>{_format_price(index_price)}</code>\n"
